@@ -61,6 +61,8 @@ img { display: block; width: 100%; object-fit: cover; }
 .pie-marca { display: grid; gap: 12px; }
 .pie-marca b { font-size: clamp(44px, 5.4vw, 80px); line-height: .92; letter-spacing: -.055em; font-weight: 700; }
 .pie-marca b .serif { font-weight: 320; }
+#pie { display: grid; gap: 6px; }
+#pie .integrantes { display: grid; gap: 2px; margin: 0 0 8px; padding: 0; list-style: none; color: var(--texto); font-size: 15px; }
 .pie-enlaces { display: grid; gap: 6px; font-size: 18px; font-weight: 600; }
 .pie-enlaces a { justify-self: start; transition: color .2s, transform .4s cubic-bezier(.34, 1.56, .64, 1); }
 .pie-enlaces a:hover { color: var(--achiote); transform: translateX(6px); }
@@ -359,7 +361,7 @@ footer { margin-top: 72px; }
   </div>
   <main id="principal"></main>
   <footer class="pie">
-    <div class="pie-marca"><b><span class="serif">Somos</span> Tribu HN</b><p class="suave" id="pie"></p></div>
+    <div class="pie-marca"><b><span class="serif">Somos</span> Tribu HN</b><div class="suave" id="pie"></div></div>
     <nav class="pie-enlaces" aria-label="Secciones"><a href="#guia">Guía del mapa</a><a href="#notas">Notas del blog</a><a href="#generalidad">Generalidad</a></nav>
     <a class="boton atras" href="#inicio"><span>Volver arriba</span><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></i></a>
   </footer>
@@ -649,7 +651,14 @@ arcos.forEach(o => {
   collage.prepend(a);
 });
 document.getElementById("descripcion").textContent = BLOG.descripcion;
-document.getElementById("pie").textContent = BLOG.pie;
+// Pie: integrantes uno debajo del otro, y luego la clase y el grupo.
+const pie = document.getElementById("pie");
+if (BLOG.integrantes && BLOG.integrantes.length) {
+  const lista = crear("ul", "integrantes");
+  BLOG.integrantes.forEach(n => lista.append(crear("li", "", n)));
+  pie.append(crear("p", "etiqueta", "Integrantes"), lista);
+}
+if (BLOG.pie) pie.append(crear("p", "", BLOG.pie));
 // Menú desplegable.
 const menu = document.getElementById("menu"), desplegable = document.getElementById("desplegable");
 const cerrarMenu = () => { desplegable.classList.remove("abierto"); menu.setAttribute("aria-expanded", "false"); };
