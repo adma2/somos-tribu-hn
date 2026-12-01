@@ -24,7 +24,7 @@ const BLOG = {
     "Melvin Alexander Valle Rivera",
     "Sahid Quevedo",
   ],
-  pie: "Clase EG011-1200, grupo de blog informativo.",
+  pie: "Clase EG011-1200, grupo de Blog Informativo.",
 };
 
 // Se abre al hacer clic en cualquier parte del mapa.
