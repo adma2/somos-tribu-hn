@@ -13,7 +13,7 @@
 const BLOG = {
   nombre: "Pueblos originarios de Honduras",
   descripcion: "Historia, cultura y defensa de los pueblos que habitan Honduras desde antes de la Colonia.",
-  pie: "Nombres de los integrantes. Materia y grupo.",
+  pie: "Integrantes: Ángel Daniel Munguía Andino, Cinthia Gabriela Carrera, Diana María Fuentes Villeda, Jeriel Alexandra Rodriguez Maradiaga, Karla Gabriela Martienz Fuentes, Keren Noemy Henrriquez Castro, Mayel Valentina Rodríguez Sarmiento, Melvin Alexander Valle Rivera y Sahid Quevedo. Clase EG011-1200, grupo de blog informativo.",
 };
 
 // Se abre al hacer clic en cualquier parte del mapa.
