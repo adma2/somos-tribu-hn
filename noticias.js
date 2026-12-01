@@ -591,7 +591,7 @@ Algunos lingüistas, como Joseph Greenberg y Morris Swadesh, pensaron que podrí
 
 Ha habido varios intentos por entender esta lengua. Se han descrito sus sonidos, se ha hecho un diccionario, se han escrito gramáticas y hasta se ha intentado reconstruir cómo se hablaba en sus inicios. La antropóloga Anne Chapman también recogió los mitos de los tolupanes y su forma de ver el mundo. Aun así, los especialistas reconocen que falta mucho por estudiar.
 
-Defender su tierra y su lengua no ha sido fácil para los tolupanes, pero siguen organizados y orgullosos de quienes son. Su historia demuestra que a veces conservar un idioma también es conservar la memoria de todo un pueblo. Y en la Montaña de la Flor, esa memoria todavía suena en tol.`,
+Defender su tierra y su lengua no ha sido fácil para los tolupanes, pero siguen organizados y orgullosos de quienes son. Su historia demuestra que a veces conservar un idioma también es conservar la memoria de todo un pueblo.`,
     fuentes: [
       "Xplor Honduras. Idioma tolupán. https://www.xplorhonduras.com/idioma-tolupan/",
       "Scribd. Informe de los tolupanes. https://www.scribd.com/doc/243610526/informe-de-los-tolupanes-docx",
