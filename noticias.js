@@ -530,8 +530,8 @@ Lempira no es solo una cara en un billete. Es parte de un pueblo que sigue vivo,
     titulo: "¿Cómo suena el tol? La lengua que se salvó en la Montaña de la Flor",
     fecha: "",
     categoria: "Pueblos",
-    autor: "",
-    imagen: "imagenes/tolupan-hombre.jpg",
+    autor: "Ángel Daniel Munguía Andino",
+    imagen: "imagenes/tolupan-hombre-grande.jpg",
     descripcionImagen: "Hombre tolupán con gorro rosado, apoyado en un bastón frente a una casa de techo de paja",
     resumen: "Seis vocales, sonidos que no existen en español y ningún pariente cercano. La lengua de los tolupanes sigue viva gracias a unas pocas familias que se escondieron en la montaña.",
     texto: `En las montañas de Francisco Morazán, lejos de las carreteras y del ruido de las ciudades, vive una comunidad que logró guardar algo que muchos pueblos ya perdieron: su idioma. Son los tolupanes, también llamados jicaques o xicaques, y su lengua se llama tol. Para quien la escucha por primera vez suena distinta a todo lo que conocemos, y para los lingüistas sigue siendo un misterio.
@@ -544,7 +544,7 @@ Su historia empezó a mediados del siglo XIX. Un pequeño grupo de familias dej�
 
 Ese aislamiento fue lo que salvó su lengua. Mientras en Yoro el tol se iba perdiendo, en la Montaña de la Flor los padres se lo siguieron enseñando a sus hijos, generación tras generación. Hoy cerca de 500 personas todavía lo hablan.
 
-[foto imagenes/tolupan-hombre.jpg | Hombre tolupán frente a su casa.]
+[foto imagenes/tolupan-hombre-grande.jpg | Hombre tolupán frente a su casa.]
 
 Por esos mismos años, el padre Manuel de Jesús Subirana ayudó a los tolupanes de Yoro a conseguir, en 1864, títulos sobre sus tierras. Son papeles que todavía usan para defender su territorio.
 
