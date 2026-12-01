@@ -92,7 +92,7 @@ Esa situación cambió en 2012, cuando un grupo de investigadores sobrevoló una
 
 Gracias a este sistema, los científicos observaron algo sorprendente: bajo la espesa selva se escondían plazas, montículos de tierra, terrazas y canales que solo pudo haber construido una sociedad en el pasado.
 
-Con esas imágenes, en 2015 un equipo de arqueólogos hondureños y extranjeros se aventuró a aquella locación descubierta. Al llegar al lugar encontraron varios objetos de piedra que habían permanecido intactos durante siglos, entre ellos vasijas, utensilios decorados y figuras de animales. La más llamativa era una cabeza que combinaba rasgos humanos y de jaguar, y por esa escultura el sitio comenzó a conocerse como la "Ciudad del Jaguar".
+Con esas imágenes, en 2015 un equipo de arqueólogos hondureños y extranjeros se aventuró a aquella locación descubierta. Al llegar al lugar encontraron varios objetos de piedra que habían permanecido intactas durante siglos, entre ellos vasijas, utensilios decorados y figuras de animales. La más llamativa era una cabeza que combinaba rasgos humanos y de jaguar, y por esa escultura el sitio comenzó a conocerse como la "Ciudad del Jaguar".
 
 [foto imagenes/ciudad-blanca-jaguar.jpg | Escultura con rasgos humanos y de jaguar hallada en el sitio.]
 
@@ -285,7 +285,7 @@ En Honduras la situación es muy distinta, el idioma está en peligro de desapar
 
 ## La resistencia frente a la Conquista
 
-Los Chortís sufrieron algunos de los abusos más grandes de la Conquista española. Fueron perseguidos, capturados, esclavizados y despojados de sus tierras. También los obligaron a abandonar su cultura y a aceptar otra que no querían.
+Los Chortís sufrieron algunos de los abusos mas grandes de la Conquista española. Fueron perseguidos, capturados, esclavizados y despojados de sus tierras. También los obligaron a abandonar su cultura y a aceptar otra que no querían.
 
 El pueblo resistió bajo el mando del cacique Copán Galel, pero la lucha duró poco. Copán Galel fue derrotado, capturado y obligado a convertirse al catolicismo. Con todo esto se perdió gran parte de sus costumbres, creencias e idioma.
 
@@ -299,7 +299,7 @@ La adaptación fue más fácil porque las dos religiones tenían cosas en común
 
 Han pasado por siglos de despojo y por la pérdida de buena parte de su herencia, pero los Maya-Chortí siguen guardando su identidad. Son una minoría, pero su pueblo y su cultura siguen vivos, son un lazo directo entre la cultura actual y la antigua civilización maya.
 
-[foto imagenes/maya-chorti.jpg | Mujeres maya-chortí.]`,
+[foto imagenes/maya-chorti.jpg]`,
     fuentes: [
       "Xplor Honduras. (s.f.). Grupo indígena Maya Chortí de Honduras. Recuperado el 28 de noviembre de 2026, de https://www.xplorhonduras.com/grupo-indigena-maya-chorti-de-honduras/",
     ],
