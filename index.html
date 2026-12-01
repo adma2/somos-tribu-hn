@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pueblos originarios de Honduras</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,300..500&display=swap">
+<style>
+/* Arriba un mapa-guía de Honduras que recorre los pueblos cada 8 s; abajo el mosaico de notas sin bordes. */
+:root {
+  /* Paleta única de SomosTribuHN (la misma del modelo) */
+  --papel: #f5ebdc; --arena: #eadbc4; --tinta: #2a1f18; --achiote: #c8562a; --arcilla: #e4a77f; --barro: #8e4a2e;
+  --maiz: #e2a93b; --maiz-claro: #edca85; --jade: #7fa992; --selva: #2f5d46; --anil: #2e4c7e; --anil-claro: #9fb5cf;
+  --fondo: var(--papel); --blanco: var(--arena); --oscuro: var(--maiz-claro); --tierra: var(--papel); --texto: var(--tinta); --suave: #6b5a4c;
+  --fuente: Manrope, "Helvetica Neue", Arial, sans-serif;
+  --curva: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.65 var(--fuente); -webkit-font-smoothing: antialiased; }
+.pagina { max-width: 1240px; margin: 0 auto; padding-block: 48px 72px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, p, figure, ul, ol { margin: 0; overflow-wrap: anywhere; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; letter-spacing: -.035em; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--texto); outline-offset: 4px; }
+img { display: block; width: 100%; object-fit: cover; }
+.suave { color: var(--suave); font-size: 14px; }
+.etiqueta { color: var(--suave); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+
+/* Barra de arriba */
+@property --angulo { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.barra-arriba { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px max(20px, env(safe-area-inset-right, 0px)) 12px max(20px, env(safe-area-inset-left, 0px)); background: var(--papel); border-radius: 0 0 28px 28px; }
+.menu-caja { position: relative; }
+.menu { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border: 0; border-radius: 99px; background: rgba(42, 31, 24, .05); color: inherit; font: inherit; font-size: 17px; cursor: pointer; transition: background-color .2s; }
+.menu:hover, .menu[aria-expanded="true"] { background: rgba(42, 31, 24, .12); }
+.menu svg { width: 20px; height: 20px; transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.menu[aria-expanded="true"] svg { transform: rotate(90deg); }
+.desplegable { position: absolute; top: calc(100% + 10px); left: 50%; display: grid; gap: 2px; width: 280px; padding: 8px; border-radius: 24px; background: rgba(245, 235, 220, .78); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 12px 40px rgba(42, 31, 24, .12); opacity: 0; pointer-events: none; transform: translate(-50%, -8px) scale(.97); transform-origin: top center; transition: opacity .2s, transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.desplegable.abierto { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.desplegable a { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 99px; font-size: 17px; transition: background-color .2s; }
+.desplegable a:hover { background: rgba(42, 31, 24, .08); }
+.desplegable a svg { width: 26px; height: 26px; }
+/* Botón píldora + círculo, con borde que gira al pasar el mouse */
+.boton { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-self: start; color: var(--tinta); font-size: 16px; font-weight: 500; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+.boton > span, .boton > i { position: relative; display: grid; place-items: center; background: var(--papel); border-radius: 200px; }
+.boton > span { padding: 12px 18px; margin-right: 3px; }
+.boton > i { width: 40px; height: 40px; }
+.boton > span::after, .boton > i::after { content: ""; position: absolute; z-index: -1; inset: -2px; border-radius: inherit; background: var(--tinta); }
+.boton svg { width: 18px; height: 18px; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+@media (hover: hover) {
+  .boton:hover > span::after, .boton:hover > i::after { background: conic-gradient(from var(--angulo), var(--achiote) 0%, var(--anil) 33%, var(--tinta) 60%, var(--achiote) 100%); animation: girar-borde 2s linear infinite; }
+  .boton:hover > i svg { transform: rotate(-45deg); }
+  .boton.atras:hover > i svg { transform: translateY(-3px); }
+}
+@keyframes girar-borde { to { --angulo: 360deg; } }
+.titulo-seccion { scroll-margin-top: 90px; }
+
+/* Pie de página */
+.pie { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; align-items: end; gap: 32px; margin-top: 72px; padding-top: 36px; border-top: 1.5px solid var(--tinta); }
+.pie-marca { display: grid; gap: 12px; }
+.pie-marca b { font-size: clamp(44px, 5.4vw, 80px); line-height: .92; letter-spacing: -.055em; font-weight: 700; }
+.pie-marca b .serif { font-weight: 320; }
+.pie-enlaces { display: grid; gap: 6px; font-size: 18px; font-weight: 600; }
+.pie-enlaces a { justify-self: start; transition: color .2s, transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.pie-enlaces a:hover { color: var(--achiote); transform: translateX(6px); }
+.creditos { margin-top: 24px; font-size: 13px; }
+@media (max-width: 900px) { .pie { grid-template-columns: minmax(0, 1fr) auto; } .pie-marca { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .menu span, .barra-arriba > .boton > span { display: none; } .pie-enlaces { font-size: 17px; } }
+
+.marca { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--tinta); font-weight: 700; font-size: 23px; letter-spacing: -.04em; text-transform: uppercase; }
+.marca svg { flex: none; width: 38px; height: 38px; fill: var(--achiote); transition: transform 1s cubic-bezier(.34, 1.56, .64, 1), fill .3s; }
+.marca:hover svg { transform: rotate(180deg) scale(1.1); fill: var(--anil); }
+@media (max-width: 600px) { .marca { font-size: 19px; } .marca svg { width: 30px; height: 30px; } }
+/* Encabezado: texto a la izquierda, fotos en arcos a la derecha (sin animaciones, solo las fotos responden al mouse) */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.hero-texto { position: relative; z-index: 3; display: grid; gap: 30px; align-content: center; }
+.hero-etiqueta { display: inline-flex; align-items: center; gap: 10px; justify-self: start; padding: 9px 18px; border: 1.5px solid var(--tinta); border-radius: 99px; font-size: 14px; font-weight: 600; letter-spacing: .03em; }
+.hero-etiqueta i { width: 10px; height: 10px; border-radius: 50%; background: var(--achiote); }
+#nombre { font-size: clamp(72px, 9.4vw, 160px); font-weight: 700; line-height: .88; letter-spacing: -.06em; min-width: 0; }
+#nombre .serif { display: block; font-weight: 320; letter-spacing: -.05em; font-size: 1.08em; }
+#nombre em { font-style: normal; color: var(--achiote); }
+#descripcion { max-width: 30ch; font-size: clamp(19px, 1.8vw, 25px); line-height: 1.3; letter-spacing: -.02em; color: var(--suave); }
+.hero-botones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+.boton.naranja > span, .boton.naranja > i { background: var(--achiote); color: var(--papel); }
+.boton.grande { font-size: clamp(20px, 2.2vw, 30px); }
+.boton.grande > span { padding: 20px 32px; }
+.boton.grande > i { width: clamp(60px, 5.6vw, 74px); height: clamp(60px, 5.6vw, 74px); }
+.boton.grande svg { width: 26px; height: 26px; }
+.enlace-flecha { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; border-bottom: 2px solid currentColor; padding-bottom: 2px; transition: gap .4s, color .2s; }
+.enlace-flecha svg { width: 18px; height: 18px; }
+.enlace-flecha:hover { gap: 14px; color: var(--achiote); }
+.collage { position: relative; height: clamp(440px, 44vw, 620px); }
+.arco { --g: 0deg; position: absolute; display: block; overflow: hidden; border-radius: 999px 999px 26px 26px; border: 2px solid var(--tinta); background: var(--arena); box-shadow: 12px 14px 0 var(--c, var(--maiz)); transform: rotate(var(--g)); transition: transform .8s cubic-bezier(.34, 1.56, .64, 1), box-shadow .5s var(--curva); }
+.arco img { height: 100%; transition: transform 1.2s var(--curva); }
+.arco em { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 7px 15px; border: 1.5px solid var(--tinta); border-radius: 99px; background: var(--papel); font-style: normal; font-size: 14px; font-weight: 600; white-space: nowrap; transition: background-color .25s; }
+@media (hover: hover) {
+  .arco:hover { transform: translateY(-10px) rotate(calc(var(--g) * -1)); box-shadow: 16px 20px 0 var(--c, var(--maiz)); z-index: 5; }
+  .arco:hover img { transform: scale(1.08); }
+  .arco:hover em { background: var(--maiz); }
+}
+.arco.a1 { --c: var(--achiote); left: 25%; top: 0; width: 47%; height: 80%; z-index: 2; }
+.arco.a2 { --g: -5deg; --c: var(--jade); left: 0; bottom: 6%; width: 32%; height: 54%; }
+.arco.a3 { --g: 5deg; --c: var(--maiz); right: 0; bottom: 14%; width: 31%; height: 50%; }
+.cinta-tejida { position: absolute; z-index: 4; left: -10%; right: -14%; top: 47%; padding: 14px 0; background: var(--achiote); border-block: 2px solid var(--tinta); transform: rotate(-6deg); overflow: hidden; box-shadow: 0 10px 0 rgba(42, 31, 24, .18); pointer-events: none; }
+.cinta-tejida::before, .cinta-tejida::after { content: ""; position: absolute; left: 0; right: 0; height: 9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='9'%3E%3Cpath d='M0 9L4.5 0 9 9 13.5 0 18 9z' fill='%23e2a93b'/%3E%3C/svg%3E") repeat-x left / 18px 9px; }
+.cinta-tejida::before { top: 3px; }
+.cinta-tejida::after { bottom: 3px; transform: scaleY(-1); }
+.cinta-texto { display: flex; align-items: center; gap: 22px; width: max-content; padding: 10px 0; color: var(--papel); font-size: clamp(16px, 1.6vw, 22px); font-weight: 700; line-height: 1; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.cinta-texto em { font: italic 340 1.25em/1 "Fraunces", Georgia, serif; letter-spacing: -.01em; text-transform: none; color: var(--maiz); }
+.cinta-texto svg { width: 1.2em; height: 1.2em; flex: none; }
+.sticker { position: absolute; z-index: 4; display: grid; place-items: center; width: var(--t); height: var(--t); border-radius: 50%; background: var(--c); border: 2px solid var(--tinta); transform: rotate(var(--giro)); }
+.sticker svg { width: 66%; height: 66%; overflow: visible; }
+.sticker.s1 { --t: clamp(84px, 8vw, 120px); --c: var(--anil-claro); --giro: -10deg; top: 2%; right: 2%; }
+.sticker.s2 { --t: clamp(74px, 7vw, 100px); --c: var(--maiz); --giro: 12deg; top: 6%; left: 4%; }
+.sticker.s3 { --t: clamp(64px, 6vw, 90px); --c: var(--jade); --giro: -14deg; top: 24%; right: 20%; z-index: 5; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .collage { height: clamp(400px, 92vw, 600px); }
+}
+@media (max-width: 600px) {
+  .collage { height: 380px; }
+  .arco.a1 { left: 22%; width: 56%; height: 74%; }
+  .arco.a2 { width: 36%; height: 46%; bottom: 14%; }
+  .arco.a3 { width: 34%; height: 44%; bottom: 20%; }
+  .arco em { font-size: 12px; padding: 5px 10px; bottom: 10px; }
+  .sticker.s2 { left: 0; top: 2%; }
+  .sticker.s3 { display: none; }
+  .cinta-tejida { top: 45%; padding: 10px 0; }
+}
+.leyendo .hero, .leyendo #mapa, .leyendo .seccion { display: none; }
+
+/* Secciones: número, título, descripción, rombos y línea divisoria */
+html { overflow-x: clip; }
+.titulo-seccion { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; margin-bottom: 28px; }
+.indice { flex-basis: 100%; display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+.indice b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--tinta); color: var(--papel); font-size: 13px; letter-spacing: 0; }
+.titulo-seccion h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .22em; font-size: clamp(38px, 5vw, 64px); font-weight: 700; line-height: 1; letter-spacing: -.05em; }
+.serif { font-family: "Fraunces", Georgia, serif; font-weight: 340; font-style: italic; letter-spacing: -.035em; }
+.titulo-seccion h2 .mini { display: inline-grid; place-items: center; width: .9em; height: .9em; border-radius: 50%; border: 2px solid var(--tinta); background: var(--c, var(--maiz)); transform: rotate(-10deg); transition: transform .6s cubic-bezier(.34, 1.56, .64, 1); }
+.titulo-seccion:hover h2 .mini { transform: rotate(20deg) scale(1.1); }
+.titulo-seccion h2 .mini svg { width: 64%; height: 64%; }
+.titulo-seccion p { max-width: 34ch; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.3; color: var(--suave); }
+.rombos { flex-basis: 100%; order: 3; height: 20px; opacity: .85; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='20' viewBox='0 0 32 20'%3E%3Cpath d='M16 1l9 9-9 9-9-9z' fill='none' stroke='%232a1f18' stroke-width='2'/%3E%3Cpath d='M16 7l3 3-3 3-3-3z' fill='%23e2a93b'/%3E%3Cpath d='M0 10h7M25 10h7' stroke='%232a1f18' stroke-width='2'/%3E%3C/svg%3E") repeat-x center / 32px 20px; }
+.separador { height: 1.5px; margin: 56px calc(50% - 50vw); background: var(--tinta); }
+
+/* Mapa */
+#mapa { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 6px; animation: entrar .9s .1s var(--curva) backwards; }
+.lienzo { position: relative; padding: 28px; border-radius: 22px; background: var(--blanco); }
+.lienzo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tierra { fill: var(--tierra); stroke: var(--texto); stroke-opacity: .08; stroke-width: .6; stroke-linejoin: round; cursor: pointer; transition: fill .45s; }
+.lienzo svg:has(.tierra:hover) .tierra { fill: var(--oscuro); }
+.punto { cursor: pointer; }
+.punto .area { fill: transparent; }
+.punto .centro { fill: var(--selva); opacity: .55; transition: opacity .4s, r .5s var(--curva); }
+.punto .onda { fill: none; stroke: var(--achiote); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.punto .nombre { font: 600 13px var(--fuente); fill: var(--texto); paint-order: stroke; stroke: var(--blanco); stroke-width: 4px; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.punto:hover .centro, .punto:focus-visible .centro { opacity: .7; }
+.punto.activo .centro { opacity: 1; r: 7px; fill: var(--achiote); }
+.punto.activo .onda { animation: onda 2s var(--curva) infinite; }
+.punto.activo .nombre { opacity: 1; }
+.punto:focus-visible { outline: none; }
+.rotulo { display: grid; align-content: space-between; gap: 32px; padding: 40px 36px 32px; border-radius: 22px; background: var(--selva); color: var(--papel); }
+.rotulo .suave, .rotulo .etiqueta { color: rgba(245, 235, 220, .75); }
+.rotulo-arriba { display: flex; justify-content: space-between; gap: 16px; }
+.contador { font-variant-numeric: tabular-nums; }
+.cambia { display: grid; gap: 10px; animation: cambiar .7s var(--curva); }
+.cambia h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; }
+.cambia .breve { font-size: 18px; line-height: 1.5; }
+.abrir { display: inline-flex; align-items: center; gap: 10px; justify-self: start; margin-top: 8px; padding: 10px 20px; border-radius: 99px; background: var(--achiote); color: var(--papel); font-size: 14px; font-weight: 500; transition: gap .4s var(--curva), opacity .3s; }
+.abrir svg { width: 16px; height: 16px; }
+.rotulo-abajo { display: grid; gap: 14px; }
+.barra { height: 2px; background: rgba(245, 235, 220, .2); overflow: hidden; }
+.barra i { display: block; height: 100%; background: var(--maiz); transform: scaleX(0); transform-origin: left; }
+.general { justify-self: start; border-bottom: 1px solid currentColor; }
+
+/* Notas en cajas */
+.cuadros .cuadro { padding: 10px; border-radius: 28px; }
+.cuadros .cuadro .foto { border-radius: 20px; }
+.cuadros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cuadro { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: var(--blanco); transition: background-color .45s, transform .6s var(--curva); animation: entrar .9s var(--curva) backwards; animation-delay: calc(var(--i) * 80ms + 250ms); }
+/* Cada caja toma un color de la paleta */
+.cuadros .cuadro:nth-child(6n+1) { background: var(--arcilla); }
+.cuadros .cuadro:nth-child(6n+2) { background: var(--maiz); }
+.cuadros .cuadro:nth-child(6n+3) { background: var(--anil); color: var(--papel); }
+.cuadros .cuadro:nth-child(6n+4) { background: var(--jade); }
+.cuadros .cuadro:nth-child(6n+5) { background: var(--anil-claro); }
+.cuadros .cuadro:nth-child(6n+6) { background: var(--barro); color: var(--papel); }
+.cuadro .suave { color: rgba(42, 31, 24, .7); }
+.cuadros .cuadro:nth-child(6n+3) .suave, .cuadros .cuadro:nth-child(6n+6) .suave { color: rgba(245, 235, 220, .8); }
+.siguiente { background: var(--anil-claro); }
+.foto { overflow: hidden; aspect-ratio: 3 / 2; max-width: 100%; background: rgba(42, 31, 24, .08); }
+.foto img { height: 100%; transition: transform 1.1s var(--curva), filter .45s; }
+.contenido { display: grid; align-content: start; gap: 8px; padding: 24px; }
+.cuadro h2 { font-size: 21px; line-height: 1.25; padding-right: 36px; }
+.flecha { position: absolute; right: 24px; bottom: 22px; width: 22px; height: 22px; opacity: 0; transform: translateX(-14px); transition: opacity .35s, transform .5s var(--curva); }
+.grande .foto { flex: 1; aspect-ratio: auto; min-height: 320px; position: relative; }
+.grande .foto img { position: absolute; inset: 0; }
+.cuadro.grande h2 { font-size: clamp(26px, 3.2vw, 42px); line-height: 1.12; }
+.grande .contenido { padding: 32px; }
+/* Con tres notas o menos, van lado a lado y del mismo tamaño */
+.cuadros.pocas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cuadros.pocas.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cuadros.pocas > .cuadro.grande { grid-area: auto; grid-column: auto; }
+.cuadros.tres > .grande h2 { font-size: clamp(24px, 2.4vw, 34px); }
+@media (max-width: 900px) { .cuadros.pocas.tres { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .cuadros.pocas { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 901px) {
+  .grande { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+  .grande:nth-child(2) { grid-row: 3 / span 2; }
+  .cuadros > :nth-child(3) { grid-area: 1 / 3; }
+  .cuadros > :nth-child(4) { grid-area: 2 / 3; }
+  .cuadros > :nth-child(5) { grid-area: 3 / 3; }
+  .cuadros > :nth-child(6) { grid-area: 4 / 3; }
+  /* Con cinco notas, la última ocupa el espacio que quedaría vacío al lado de la segunda grande */
+  .cuadros > .cuadro:nth-child(5):last-child { grid-row: 3 / span 2; }
+  .cuadros > .cuadro:nth-child(5):last-child .foto { flex: 1; aspect-ratio: auto; min-height: 200px; position: relative; }
+  .cuadros > .cuadro:nth-child(5):last-child .foto img { position: absolute; inset: 0; }
+  /* Si una nota queda sola en la última fila, ocupa todo el ancho con la foto a un lado */
+  /* Si quedan dos, la primera ocupa dos columnas con la foto a un lado */
+  .cuadros > .cuadro:nth-child(3n+7):last-child { grid-column: 1 / -1; }
+  .cuadros > .cuadro:nth-child(3n+7):nth-last-child(2) { grid-column: span 2; }
+  .cuadros > .cuadro:nth-child(3n+7):last-child, .cuadros > .cuadro:nth-child(3n+7):nth-last-child(2) { flex-direction: row; align-items: center; }
+  .cuadros > .cuadro:nth-child(3n+7):last-child .foto, .cuadros > .cuadro:nth-child(3n+7):nth-last-child(2) .foto { flex: 0 0 50%; aspect-ratio: 16 / 9; }
+  .cuadros > .cuadro:nth-child(3n+7):last-child .contenido, .cuadros > .cuadro:nth-child(3n+7):nth-last-child(2) .contenido { flex: 1; padding: 32px; }
+  .cuadros > .cuadro:nth-child(3n+7):last-child h2, .cuadros > .cuadro:nth-child(3n+7):nth-last-child(2) h2 { font-size: clamp(26px, 2.8vw, 38px); }
+}
+.cuadro:active { transform: scale(.985); }
+.cuadro:focus-visible { outline: 2px solid var(--anil); outline-offset: 4px; }
+.cuadro:focus-visible .flecha { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .cuadro:hover { transform: translateY(-4px); }
+  .cuadro:hover .foto img { transform: scale(1.06); filter: brightness(.88); }
+  .cuadro:hover .flecha { opacity: 1; transform: none; }
+  .volver:hover { background: var(--oscuro); }
+  .abrir:hover { gap: 16px; }
+  .general:hover { opacity: .6; }
+}
+
+/* Nota abierta */
+article { display: grid; gap: 28px; max-width: 900px; margin: 0 auto; }
+article > * { min-width: 0; animation: entrar .8s var(--curva) backwards; }
+article > :nth-child(n+3) { animation-delay: .12s; }
+article > .foto { border-radius: 18px; aspect-ratio: 16 / 9; animation: none; }
+article > .foto.cuadrada { aspect-ratio: 1; width: min(100%, 620px); justify-self: center; }
+article h1 { font-size: clamp(32px, 5vw, 58px); line-height: 1.08; }
+article > p, article > ul, article > ol, article > h2, article > h3 { width: 100%; max-width: 64ch; margin-inline: auto; }
+article .cuerpo { font-size: 18px; line-height: 1.75; }
+article > .meta { max-width: none; margin: -12px 0 0; font-size: 15px; }
+article > h2 { font-size: 26px; line-height: 1.2; margin-top: 16px; }
+article > h3 { font-size: 21px; line-height: 1.25; color: var(--achiote); }
+article ul { display: grid; gap: 14px; padding-left: 22px; font-size: 18px; line-height: 1.7; }
+article ul b { font-weight: 600; }
+figure { display: grid; gap: 10px; justify-items: center; }
+figure img { width: auto; max-width: 100%; max-height: 80vh; border-radius: 14px; object-fit: contain; }
+figcaption { max-width: 64ch; text-align: center; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.galeria figure { justify-items: stretch; }
+.galeria img { width: 100%; height: 280px; object-fit: cover; }
+.galeria figcaption { text-align: left; }
+.tabla { overflow-x: auto; border-radius: 14px; background: var(--blanco); }
+table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+th, td { padding: 14px 18px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--arcilla); }
+tr + tr td { border-top: 1px solid var(--fondo); }
+td:first-child { font-weight: 500; }
+.fuentes { display: grid; gap: 10px; padding-left: 22px; font-size: 14px; color: var(--suave); }
+.fuentes a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.volver { justify-self: start; padding: 8px 18px; border-radius: 99px; background: var(--blanco); transition: background-color .3s; }
+.siguiente { flex-direction: row; align-items: center; margin-top: 32px; }
+.siguiente .contenido { flex: 1; min-width: 0; }
+.progreso { position: fixed; z-index: 11; inset: 0 0 auto; height: calc(3px + env(safe-area-inset-top, 0px)); background: linear-gradient(90deg, var(--achiote), var(--anil)); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+footer { margin-top: 72px; }
+
+@keyframes entrar { from { opacity: 0; transform: translateY(36px) scale(.98); } }
+@keyframes subir { from { transform: translateY(110%); } }
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes cambiar { from { opacity: 0; transform: translateY(14px); } }
+@keyframes onda { from { opacity: .5; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+::view-transition-group(foto) { animation-duration: .65s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(foto), ::view-transition-new(foto) { height: 100%; width: 100%; object-fit: cover; }
+
+@media (max-width: 900px) {
+  #mapa { grid-template-columns: minmax(0, 1fr); }
+  .rotulo { padding: 28px; }
+  .cuadros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grande, .cuadros > :last-child:nth-child(odd) { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  .pagina { padding-block: 40px; }
+  header { margin-bottom: 28px; }
+  .lienzo { padding: 16px 12px; }
+  .punto .nombre { font-size: 18px; }
+  .cuadros { grid-template-columns: minmax(0, 1fr); }
+  .grande, .cuadros > :last-child:nth-child(odd) { grid-column: auto; }
+  .grande .contenido { padding: 24px; }
+  .grande .foto { min-height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<div class="progreso" id="progreso"></div>
+<nav class="barra-arriba" aria-label="Principal" id="inicio">
+  <a class="marca" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l6 6h-3l6 6h-3l6 6-6 6h3l-6 6h3l-6 6-6-6h3l-6-6h3l-6-6 6-6H9l6-6h-3z"/><path d="M20 13l7 7-7 7-7-7z" fill="#e2a93b" stroke="#2a1f18" stroke-width="1.6"/><circle cx="20" cy="20" r="2.2" fill="#2a1f18"/></svg><span>Somos Tribu HN</span></a>
+  <div class="menu-caja">
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="desplegable"><span>Menú</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button>
+    <div class="desplegable" id="desplegable">
+      <a href="#inicio">Inicio</a>
+      <a href="#guia"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#i-pluma"/></svg>Guía del mapa</a>
+      <a href="#notas"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#i-maiz"/></svg>Notas del blog</a>
+      <a href="#generalidad">Generalidad</a>
+    </div>
+  </div>
+  <a class="boton" href="#generalidad"><span>Leer la generalidad</span><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+</nav>
+<div class="pagina">
+  <header class="hero">
+    <div class="hero-texto">
+      <p class="hero-etiqueta"><i aria-hidden="true"></i>Blog de historia y cultura hondureña</p>
+      <h1 id="nombre"><span class="serif">Somos</span> Tribu <em>HN</em></h1>
+      <p id="descripcion"></p>
+      <div class="hero-botones">
+        <a class="boton naranja grande" href="#notas"><span>Explorar las notas</span><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+        <a class="enlace-flecha" href="#guia">Ver el mapa<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <div class="collage" id="collage">
+      <div class="cinta-tejida" aria-hidden="true"><div class="cinta-texto">
+        Pueblos originarios de Honduras <svg viewBox="0 0 64 64"><use href="#i-vasija"/></svg> <em>Desde siempre</em> <svg viewBox="0 0 64 64"><use href="#i-tambor"/></svg> Memoria viva <svg viewBox="0 0 64 64"><use href="#i-piramide"/></svg> <em>Desde siempre</em> <svg viewBox="0 0 64 64"><use href="#i-maiz"/></svg> Pueblos originarios de Honduras
+      </div></div>
+      <span class="sticker s1" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-piramide"/></svg></span>
+      <span class="sticker s2" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-maiz"/></svg></span>
+      <span class="sticker s3" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-vasija"/></svg></span>
+    </div>
+  </header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-piramide" viewBox="0 0 64 64"><g stroke="#2a1f18" stroke-width="2.6" stroke-linejoin="round"><path d="M6 54h52v-8H6z" fill="#c8562a"/><path d="M12 46h40v-9H12z" fill="#e4a77f"/><path d="M18 37h28v-9H18z" fill="#c8562a"/><path d="M24 28h16v-8H24z" fill="#e4a77f"/><path d="M27 20h10v-7H27z" fill="#f5ebdc"/><path d="M28.5 54V40h7v14" fill="#2a1f18"/></g></symbol>
+    <symbol id="i-vasija" viewBox="0 0 64 64"><g stroke="#2a1f18" stroke-width="2.6" stroke-linejoin="round"><path d="M24 8h16v6c8 3 14 10 14 20 0 12-9 22-22 22S10 46 10 34c0-10 6-17 14-20z" fill="#8e4a2e"/><path d="M12.5 30h39M11 38h42" fill="none"/><path d="M12 34l4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4" fill="none" stroke="#e2a93b" stroke-width="2.2"/><path d="M22 8h20" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-tambor" viewBox="0 0 64 64"><g stroke="#2a1f18" stroke-width="2.6" stroke-linejoin="round"><path d="M14 16v34c0 4 8 7 18 7s18-3 18-7V16" fill="#edca85"/><ellipse cx="32" cy="16" rx="18" ry="7" fill="#f5ebdc"/><path d="M14 22l9 33M23 22l9 35M32 23l9 33M41 22l9 28M50 22l-9 34M41 23l-9 34M32 23l-9 34M23 23l-9 27" fill="none" stroke-width="1.6"/><path d="M14 30c8 4 28 4 36 0" fill="none" stroke="#2e4c7e" stroke-width="3"/></g></symbol>
+    <symbol id="i-maiz" viewBox="0 0 64 64"><g stroke="#2a1f18" stroke-width="2.6" stroke-linejoin="round"><path d="M32 6c9 0 13 10 13 22s-5 24-13 24-13-12-13-24S23 6 32 6z" fill="#e2a93b"/><path d="M24 16h16M21 24h22M20 32h24M21 40h22M24 47h16M28 7v44M36 7v44" fill="none" stroke-width="1.6"/><path d="M32 58c-6-4-15-12-20-26 6 2 12 8 16 16zM32 58c6-4 15-12 20-26-6 2-12 8-16 16z" fill="#4e7f5a"/></g></symbol>
+    <symbol id="i-pluma" viewBox="0 0 64 64"><g stroke="#2a1f18" stroke-width="2.6" stroke-linejoin="round"><path d="M48 6C30 8 16 24 14 46l6-2c0-6 2-10 4-12-1 6 0 10 2 14 14-6 24-22 22-40z" fill="#c8562a"/><path d="M48 6c-6 12-16 24-26 34" fill="none" stroke="#e2a93b"/><path d="M41 14c2 6 0 14-4 20" fill="none" stroke="#2e4c7e" stroke-width="3"/><path d="M22 40L8 58" stroke-linecap="round"/></g></symbol>
+  </svg>
+  <div class="separador seccion"></div>
+  <div class="titulo-seccion seccion" id="guia">
+    <div class="indice"><b>01</b>Mapa interactivo</div>
+    <h2>Guía <span class="serif">del</span> mapa <span class="mini" style="--c: var(--anil-claro);" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-pluma"/></svg></span></h2>
+    <div class="rombos" aria-hidden="true"></div>
+    <p>Recorre los pueblos cada pocos segundos, o toca un punto para abrir su ficha.</p>
+  </div>
+  <section id="mapa" aria-label="Mapa de los pueblos originarios de Honduras">
+    <div class="lienzo" id="lienzo"></div>
+    <div class="rotulo" id="rotulo"></div>
+  </section>
+  <div class="separador seccion"></div>
+  <div class="titulo-seccion seccion" id="notas">
+    <div class="indice"><b>02</b>Lecturas</div>
+    <h2>Notas <span class="serif">del</span> blog <span class="mini" style="--c: var(--arcilla);" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-maiz"/></svg></span></h2>
+    <div class="rombos" aria-hidden="true"></div>
+    <p>Historias, lugares y personas que mantienen viva la memoria de los pueblos originarios.</p>
+  </div>
+  <main id="principal"></main>
+  <footer class="pie">
+    <div class="pie-marca"><b><span class="serif">Somos</span> Tribu HN</b><p class="suave" id="pie"></p></div>
+    <nav class="pie-enlaces" aria-label="Secciones"><a href="#guia">Guía del mapa</a><a href="#notas">Notas del blog</a><a href="#generalidad">Generalidad</a></nav>
+    <a class="boton atras" href="#inicio"><span>Volver arriba</span><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></i></a>
+  </footer>
+  <p class="suave creditos">Mapa: geoBoundaries, con datos de © colaboradores de OpenStreetMap (licencia ODbL).</p>
+</div>
+<script src="mapa.js"></script>
+<script src="noticias.js"></script>
+<script>
+const principal = document.getElementById("principal");
+const progreso = document.getElementById("progreso");
+const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+const FLECHA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>';
+let posicion = 0, abierta = "";
+
+function crear(tipo, clase, texto) {
+  const e = document.createElement(tipo);
+  if (clase) e.className = clase;
+  if (texto) e.textContent = texto;
+  return e;
+}
+// Convierte las direcciones https:// de un texto en enlaces.
+function conEnlaces(e, texto) {
+  texto.split(/(https?:\/\/[^\s]+)/).forEach((parte, i) => {
+    if (i % 2) {
+      const limpio = parte.replace(/[.,;)]+$/, ""), a = crear("a", "", limpio);
+      a.href = limpio; a.target = "_blank"; a.rel = "noopener";
+      e.append(a, parte.slice(limpio.length));
+    } else if (parte) e.append(parte);
+  });
+  return e;
+}
+function foto(n, clave) {
+  const marco = crear("div", "foto"), e = crear("img");
+  marco.dataset.clave = clave;
+  e.src = n.imagen;
+  e.alt = n.descripcionImagen || "";
+  marco.append(e);
+  return marco;
+}
+function cuadro(n, numero, sinFoto) {
+  const c = crear("a", "cuadro"), t = crear("div", "contenido");
+  c.href = "#noticia-" + numero;
+  c.style.setProperty("--i", sinFoto ? 0 : Math.min(numero - 1, 6));
+  t.append(crear("p", "suave", sinFoto ? "Siguiente nota" : [n.categoria, n.fecha].filter(Boolean).join(", ")), crear("h2", "", n.titulo));
+  if (!sinFoto) {
+    if (numero <= 2 || NOTICIAS.length <= 4) { c.classList.add("grande"); t.append(crear("p", "suave", n.resumen)); }
+    c.append(foto(n, "noticia-" + numero));
+  }
+  c.append(t);
+  c.insertAdjacentHTML("beforeend", FLECHA.replace("<svg", '<svg class="flecha"'));
+  return c;
+}
+
+// Lee las marcas de "texto": ## subtítulo, [foto ruta | pie], - lista, | tabla |
+function cuerpo(texto, destino) {
+  let parrafo = [], grupo = null, tipo = "";
+  const cerrar = () => {
+    if (parrafo.length) destino.append(conEnlaces(crear("p", "cuerpo"), parrafo.join(" ")));
+    parrafo = [];
+    if (grupo) destino.append(grupo);
+    grupo = null; tipo = "";
+  };
+  texto.split(/\r?\n/).forEach(linea => {
+    const l = linea.trim(), f = l.match(/^\[foto\s+([^|\]]+?)\s*(?:\|\s*([^\]]*))?\]$/);
+    if (!l) return cerrar();
+    if (l.startsWith("### ")) { cerrar(); destino.append(crear("h3", "", l.slice(4))); return; }
+    if (l.startsWith("## ")) { cerrar(); destino.append(crear("h2", "", l.slice(3))); return; }
+    if (f) {
+      if (tipo !== "foto") { cerrar(); tipo = "foto"; grupo = crear("div", "galeria"); }
+      const fig = crear("figure"), img = crear("img");
+      img.src = f[1]; img.alt = f[2] || ""; img.loading = "lazy";
+      fig.append(img);
+      if (f[2]) {
+        // Si el pie termina con un paréntesis, por ejemplo "(imagen generada con IA)", va en su propia línea.
+        const pie = crear("figcaption", "suave"), m = f[2].match(/^(.+?)\s*(\([^()]*\)\.?)$/);
+        if (m) pie.append(m[1], crear("br"), m[2]); else pie.textContent = f[2];
+        fig.append(pie);
+      }
+      grupo.append(fig);
+      return;
+    }
+    if (l.startsWith("- ")) {
+      if (tipo !== "lista") { cerrar(); tipo = "lista"; grupo = crear("ul"); }
+      const li = crear("li"), m = l.slice(2).match(/^([^:]{1,60}):\s(.+)$/);
+      if (m) { li.append(crear("b", "", m[1] + ": ")); conEnlaces(li, m[2]); } else conEnlaces(li, l.slice(2));
+      grupo.append(li);
+      return;
+    }
+    if (l.startsWith("|")) {
+      if (tipo !== "tabla") { cerrar(); tipo = "tabla"; grupo = crear("div", "tabla"); grupo.append(crear("table")); }
+      const tabla = grupo.firstChild, fila = crear("tr"), celda = tabla.rows.length ? "td" : "th";
+      l.replace(/^\||\|$/g, "").split("|").forEach(c => fila.append(crear(celda, "", c.trim())));
+      tabla.append(fila);
+      return;
+    }
+    if (tipo) cerrar();
+    parrafo.push(l);
+  });
+  cerrar();
+  // Una sola foto se muestra a su tamaño, sin recortar.
+  destino.querySelectorAll(".galeria").forEach(g => { if (g.children.length === 1) g.replaceWith(g.firstChild); });
+}
+
+function articulo(n, clave, datos) {
+  const a = crear("article"), volver = crear("a", "volver suave", "Volver");
+  volver.href = "#inicio";
+  a.append(volver, crear("h1", "", n.titulo));
+  // Categoría, fecha y autor van siempre justo debajo del título.
+  const meta = [n.categoria, n.fecha, n.autor && "Por " + n.autor].filter(Boolean).join(", ");
+  if (meta) a.append(crear("p", "suave meta", meta));
+  // La portada no se repite si la misma foto ya aparece dentro del texto.
+  if (n.imagen && !(n.texto || "").includes(n.imagen)) {
+    const f = foto(n, clave);
+    if (clave === "generalidad") f.classList.add("cuadrada");
+    a.append(f);
+  }
+  cuerpo(n.texto || "", a);
+  if (n.fuentes && n.fuentes.length) {
+    const ol = crear("ol", "fuentes");
+    n.fuentes.forEach(t => ol.append(conEnlaces(crear("li"), t)));
+    a.append(crear("h2", "", "Fuentes"), ol);
+  }
+  if (n.autor) a.append(crear("h2", "", "Autor"), crear("p", "cuerpo", n.autor));
+  if (datos) a.append(datos);
+  return a;
+}
+
+function vista() {
+  const h = location.hash.slice(1), m = h.match(/^(noticia|punto)-(\d+)$/);
+  if (h === "generalidad") return h;
+  if (m && m[1] === "noticia" && NOTICIAS[m[2] - 1]) return h;
+  if (m && m[1] === "punto" && MAPA[m[2] - 1] && typeof MAPA[m[2] - 1].abre === "string") return h;
+  return "";
+}
+function pintar(clave) {
+  principal.replaceChildren();
+  document.body.classList.toggle("leyendo", Boolean(clave));
+  let titulo = BLOG.nombre;
+  if (clave === "generalidad") {
+    principal.append(articulo(GENERALIDAD, clave));
+    titulo = GENERALIDAD.titulo;
+  } else if (clave.startsWith("punto-")) {
+    const p = MAPA[clave.slice(6) - 1], enlace = crear("a", "general", "Leer la generalidad de los pueblos originarios");
+    enlace.href = "#generalidad";
+    principal.append(articulo({ titulo: p.nombre, categoria: "Ficha del mapa", fecha: p.lugar, texto: p.abre }, clave, enlace));
+    titulo = p.nombre;
+  } else if (clave) {
+    const numero = Number(clave.slice(8)), n = NOTICIAS[numero - 1];
+    let siguiente = null;
+    if (NOTICIAS.length > 1) {
+      const s = numero % NOTICIAS.length + 1;
+      siguiente = cuadro(NOTICIAS[s - 1], s, true);
+      siguiente.classList.add("siguiente");
+    }
+    principal.append(articulo(n, clave, siguiente));
+    titulo = n.titulo;
+  } else {
+    const lista = crear("div", NOTICIAS.length === 3 ? "cuadros pocas tres" : NOTICIAS.length <= 4 ? "cuadros pocas" : "cuadros");
+    NOTICIAS.forEach((n, i) => lista.append(cuadro(n, i + 1)));
+    principal.append(lista);
+  }
+  document.title = titulo;
+  scrollTo(0, clave ? 0 : posicion);
+  // Si se vuelve a la portada desde el menú (#guia, #notas…), baja a esa sección.
+  const ancla = !clave && abierta && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (ancla) ancla.scrollIntoView();
+  abierta = clave;
+  recorrido.pausa(Boolean(clave));
+  avanzar();
+}
+function marcar(clave) {
+  const f = principal.querySelector('.foto[data-clave="' + clave + '"]');
+  if (f) f.style.viewTransitionName = "foto";
+  return f;
+}
+async function navegar() {
+  const clave = vista();
+  if (clave === abierta) return;
+  // La foto que viaja entre la caja y la nota.
+  const compartida = clave && abierta ? "" : clave || abierta;
+  if (!document.startViewTransition || quieto.matches || document.hidden) return pintar(clave);
+  if (compartida) marcar(compartida);
+  let nueva;
+  const t = document.startViewTransition(() => {
+    pintar(clave);
+    if (compartida) nueva = marcar(compartida);
+  });
+  t.ready.catch(() => {});
+  try { await t.finished; } catch (e) {}
+  if (nueva) nueva.style.viewTransitionName = "";
+}
+function avanzar() {
+  const total = document.documentElement.scrollHeight - innerHeight;
+  progreso.style.transform = "scaleX(" + (abierta && total > 0 ? Math.min(1, scrollY / total) : 0) + ")";
+}
+
+// Mapa de Honduras por departamentos (viene de mapa.js). Convierte longitud y latitud en posición del dibujo.
+const P = MAPA_HONDURAS.proyeccion;
+const xy = (lon, lat) => [((lon - P.lon0) * P.escala + P.margen).toFixed(1), ((P.lat1 - lat) * P.escalaLat + P.margen).toFixed(1)];
+
+const recorrido = (() => {
+  const SEG = 8000, svgNS = "http://www.w3.org/2000/svg";
+  const lienzo = document.getElementById("lienzo"), rotulo = document.getElementById("rotulo");
+  let actual = 0, pasado = 0, ultimo = 0, encima = false, oculto = false, puntos = [];
+  const s = (tipo, atributos) => {
+    const e = document.createElementNS(svgNS, tipo);
+    for (const k in atributos) e.setAttribute(k, atributos[k]);
+    return e;
+  };
+  const destino = p => typeof p.abre === "number" ? "#noticia-" + p.abre : "#punto-" + (MAPA.indexOf(p) + 1);
+
+  const svg = s("svg", { viewBox: MAPA_HONDURAS.viewBox, role: "img", "aria-label": "Mapa de Honduras por departamentos" });
+  const tierra = s("g", { class: "tierra" });
+  MAPA_HONDURAS.departamentos.forEach(dep => {
+    const forma = s("path", { d: dep.d }), nombre = s("title");
+    nombre.textContent = dep.nombre;
+    forma.append(nombre);
+    tierra.append(forma);
+  });
+  tierra.addEventListener("click", () => { location.hash = "generalidad"; });
+  svg.append(tierra);
+  MAPA.forEach((p, i) => {
+    const [x, y] = xy(p.lon, p.lat), a = s("a", { class: "punto", href: destino(p), "aria-label": p.nombre + ". " + p.breve });
+    const derecha = x < 400;
+    a.append(s("circle", { class: "area", cx: x, cy: y, r: 16 }), s("circle", { class: "onda", cx: x, cy: y, r: 7 }), s("circle", { class: "centro", cx: x, cy: y, r: 5 }));
+    const t = s("text", { class: "nombre", x: derecha ? +x + 14 : x - 14, y: +y + 4, "text-anchor": derecha ? "start" : "end" });
+    t.textContent = p.nombre;
+    a.append(t);
+    a.addEventListener("mouseenter", () => mostrar(i));
+    a.addEventListener("focus", () => mostrar(i));
+    svg.append(a);
+    puntos.push(a);
+  });
+  lienzo.append(svg);
+
+  const contador = crear("span", "etiqueta contador"), cambia = crear("div"), barra = crear("i");
+  const arriba = crear("div", "rotulo-arriba"), abajo = crear("div", "rotulo-abajo"), linea = crear("div", "barra"), general = crear("a", "general suave", "Haz clic en el mapa para leer la generalidad");
+  general.href = "#generalidad";
+  arriba.append(crear("span", "etiqueta", "Guía de los pueblos"), contador);
+  linea.append(barra);
+  abajo.append(linea, general);
+  rotulo.append(arriba, cambia, abajo);
+  rotulo.addEventListener("mouseenter", () => { encima = true; });
+  rotulo.addEventListener("mouseleave", () => { encima = false; });
+  svg.addEventListener("mouseleave", () => { encima = false; });
+  svg.addEventListener("mouseenter", () => { encima = true; });
+
+  function mostrar(i) {
+    actual = (i + MAPA.length) % MAPA.length;
+    pasado = 0;
+    const p = MAPA[actual];
+    puntos.forEach((a, j) => a.classList.toggle("activo", j === actual));
+    contador.textContent = String(actual + 1).padStart(2, "0") + " / " + String(MAPA.length).padStart(2, "0");
+    const nuevo = crear("div", "cambia"), abrir = crear("a", "abrir", typeof p.abre === "number" ? "Leer la nota" : "Ver la ficha");
+    abrir.href = destino(p);
+    abrir.insertAdjacentHTML("beforeend", FLECHA);
+    nuevo.append(crear("p", "suave", p.lugar), crear("h2", "", p.nombre), crear("p", "breve", p.breve), abrir);
+    cambia.replaceChildren(nuevo);
+  }
+  function paso(ahora) {
+    const dt = ultimo ? ahora - ultimo : 0;
+    ultimo = ahora;
+    if (!encima && !oculto && !document.hidden) pasado += dt;
+    if (pasado >= SEG) mostrar(actual + 1);
+    barra.style.transform = "scaleX(" + Math.min(1, pasado / SEG) + ")";
+    requestAnimationFrame(paso);
+  }
+  mostrar(0);
+  requestAnimationFrame(paso);
+  return { pausa: v => { oculto = v; } };
+})();
+
+// Guarda en qué parte de la portada estaba el lector.
+document.addEventListener("click", e => { if (!abierta && e.target.closest(".cuadro, #mapa a, .tierra, .arco")) posicion = scrollY; });
+
+// Fotos en arcos del encabezado: la del centro abre la generalidad, las otras dos abren las notas.
+const collage = document.getElementById("collage");
+const arcos = [
+  { clase: "a1", href: "#generalidad", imagen: "imagenes/maya-chorti.jpg", alt: "Mujeres maya-chortí", rotulo: "Pueblos" },
+  ...NOTICIAS.slice(0, 2).map((n, i) => ({ clase: i ? "a3" : "a2", href: "#noticia-" + (i + 1), imagen: n.imagen, alt: n.descripcionImagen || "", rotulo: n.categoria || "Ver nota", titulo: n.titulo })),
+];
+arcos.forEach(o => {
+  const a = crear("a", "arco " + o.clase), img = crear("img");
+  a.href = o.href; a.setAttribute("aria-label", o.titulo || o.rotulo);
+  img.src = o.imagen; img.alt = o.alt;
+  a.append(img, crear("em", "", o.rotulo));
+  collage.prepend(a);
+});
+document.getElementById("descripcion").textContent = BLOG.descripcion;
+document.getElementById("pie").textContent = BLOG.pie;
+// Menú desplegable.
+const menu = document.getElementById("menu"), desplegable = document.getElementById("desplegable");
+const cerrarMenu = () => { desplegable.classList.remove("abierto"); menu.setAttribute("aria-expanded", "false"); };
+menu.addEventListener("click", () => {
+  const abre = !desplegable.classList.contains("abierto");
+  desplegable.classList.toggle("abierto", abre);
+  menu.setAttribute("aria-expanded", String(abre));
+});
+desplegable.addEventListener("click", cerrarMenu);
+document.addEventListener("click", e => { if (!e.target.closest(".menu-caja")) cerrarMenu(); });
+// "Inicio" y "Volver arriba" suben al principio aunque ya estés en la portada.
+document.addEventListener("click", e => { if (e.target.closest('a[href="#inicio"]') && !abierta) { e.preventDefault(); history.replaceState(null, "", "#inicio"); scrollTo({ top: 0, behavior: quieto.matches ? "auto" : "smooth" }); } });
+addEventListener("hashchange", navegar);
+addEventListener("scroll", avanzar, { passive: true });
+pintar(vista());
+</script>
