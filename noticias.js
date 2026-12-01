@@ -72,8 +72,7 @@ const MAPA = [
   { nombre: "Garífunas", lugar: "Costa caribeña", lon: -86.8, lat: 15.74,
     breve: "Cuatro sentencias a su favor y ninguna cumplida.", abre: 6 },
   { nombre: "Tolupanes", lugar: "Yoro y Montaña de la Flor", lon: -87.25, lat: 15.05,
-    breve: "Guardianes del bosque, con su propia lengua, el tol.",
-    abre: "Pueblo originario asociado a zonas montañosas y boscosas (como la Montaña de la Flor y áreas de Yoro), con lengua propia (tol) y fuerte vínculo con el cuidado del bosque y sus recursos." },
+    breve: "Guardianes del bosque, con su propia lengua, el tol.", abre: 9 },
   { nombre: "Copán Ruinas", lugar: "Parque Arqueológico Copán", lon: -89.14, lat: 14.84,
     breve: "Japón busca tumbas reales con rayos cósmicos.", abre: 2 },
   { nombre: "Pech", lugar: "Olancho, Colón y Gracias a Dios", lon: -85.6, lat: 15.05,
@@ -525,6 +524,78 @@ Lempira no es solo una cara en un billete. Es parte de un pueblo que sigue vivo,
       "Martínez Castillo, M. F. (1987). Los últimos días de Lempira y otros documentos. Editorial Universitaria (UNAH).",
       "Wikipedia. Lempira (Lenca ruler). Fuente de la imagen de Lempira. https://en.wikipedia.org/wiki/Lempira_%28Lenca_ruler%29",
       "SDG Fund. Fuente de la imagen de las artesanas. https://www.sdgfund.org/node/1466",
+    ],
+  },
+  {
+    titulo: "¿Cómo suena el tol? La lengua que se salvó en la Montaña de la Flor",
+    fecha: "",
+    categoria: "Pueblos",
+    autor: "",
+    imagen: "imagenes/tolupan-hombre.jpg",
+    descripcionImagen: "Hombre tolupán con gorro rosado, apoyado en un bastón frente a una casa de techo de paja",
+    resumen: "Seis vocales, sonidos que no existen en español y ningún pariente cercano. La lengua de los tolupanes sigue viva gracias a unas pocas familias que se escondieron en la montaña.",
+    texto: `En las montañas de Francisco Morazán, lejos de las carreteras y del ruido de las ciudades, vive una comunidad que logró guardar algo que muchos pueblos ya perdieron: su idioma. Son los tolupanes, también llamados jicaques o xicaques, y su lengua se llama tol. Para quien la escucha por primera vez suena distinta a todo lo que conocemos, y para los lingüistas sigue siendo un misterio.
+
+## Unas pocas familias que se fueron a la montaña
+
+La mayoría de los tolupanes vive en el departamento de Yoro, pero ahí casi todos hablan solo español. La excepción es la Montaña de la Flor.
+
+Su historia empezó a mediados del siglo XIX. Un pequeño grupo de familias dejó Yoro para escapar de los abusos y de la presión para que cambiaran sus costumbres. Según cuentan, eran apenas unas cuantas parejas. Se metieron en la montaña y se quedaron en un lugar tan apartado que casi nadie llegaba hasta ellos.
+
+Ese aislamiento fue lo que salvó su lengua. Mientras en Yoro el tol se iba perdiendo, en la Montaña de la Flor los padres se lo siguieron enseñando a sus hijos, generación tras generación. Hoy cerca de 500 personas todavía lo hablan.
+
+[foto imagenes/tolupan-hombre.jpg | Hombre tolupán frente a su casa.]
+
+Por esos mismos años, el padre Manuel de Jesús Subirana ayudó a los tolupanes de Yoro a conseguir, en 1864, títulos sobre sus tierras. Son papeles que todavía usan para defender su territorio.
+
+## Así suena el tol
+
+Escuchar el tol es muy distinto a escuchar el español. Lo primero que llama la atención son sus vocales. Nosotros tenemos cinco, pero el tol tiene seis. La sexta no existe en nuestro idioma: se dice con la lengua en medio de la boca, en un punto entre la «i» y la «u», como si la boca no terminara de decidirse por ninguna de las dos. Para escribirla usan la letra «ü».
+
+Después están las consonantes. Algunas se parecen a las nuestras, pero salen con un pequeño soplo de aire, como cuando uno apaga una vela despacio. Para marcarlas se les agrega una «j», y así se escriben «pj» o «tj».
+
+Otras se dicen cerrando la garganta por un instante, ese cortecito que hacemos sin darnos cuenta cuando decimos «oh, oh». Se marcan con un apóstrofo, como en «p'» o «t'». Por eso, una misma letra puede sonar de tres maneras distintas, y cada una cambia el sentido de lo que se dice.
+
+Todo esto se puede leer porque en 1980 el Instituto Lingüístico de Verano organizó su alfabeto. Lo hicieron de forma fonética, es decir, cada letra representa un solo sonido. Si sabes cómo suena cada letra, puedes leer en voz alta cualquier palabra en tol aunque no entiendas lo que significa.
+
+## Algunas palabras en tol
+
+Para darse una idea de cómo suena, aquí van algunas palabras del día a día con su significado en español.
+
+| Tol | Español |
+| Nop | Maíz |
+| Birichiczac | Culebra |
+| Cabuyuc | Caballo |
+| Juuchuy | Ardilla |
+| Cocoy | Viejo |
+| Torol | Mujer |
+| Voypalvosis | Voy para la casa |
+| Vicie | Carrizo |
+| Junu | Ayote |
+| Muchichic | Ratón |
+| Shoyo | Perro |
+| Mis | Gato |
+| Huruve | Mapachín |
+| Pus | Venado |
+| Asumint | Que le vaya bien |
+| Casimicacara | Tengo hambre |
+| Chiricay | Arroz con frijoles |
+
+## Una lengua sin parientes cercanos
+
+Si el sonido del tol sorprende, su origen todavía más. No tiene nada que ver con el maya, el lenca ni con ninguna otra lengua de Honduras. Es la última que queda de una pequeña familia de lenguas llamada jicaque, que tuvo otra variante que ya desapareció.
+
+Algunos lingüistas, como Joseph Greenberg y Morris Swadesh, pensaron que podría estar emparentado con lenguas de México y Estados Unidos, dentro de un grupo llamado hokano. Otros han visto posibles parecidos con el subtiaba de Nicaragua y el chontal de Oaxaca. Hasta hoy ninguna de esas ideas se ha podido comprobar.
+
+## Lo que todavía falta por saber
+
+Ha habido varios intentos por entender esta lengua. Se han descrito sus sonidos, se ha hecho un diccionario, se han escrito gramáticas y hasta se ha intentado reconstruir cómo se hablaba en sus inicios. La antropóloga Anne Chapman también recogió los mitos de los tolupanes y su forma de ver el mundo. Aun así, los especialistas reconocen que falta mucho por estudiar.
+
+Defender su tierra y su lengua no ha sido fácil para los tolupanes, pero siguen organizados y orgullosos de quienes son. Su historia demuestra que a veces conservar un idioma también es conservar la memoria de todo un pueblo. Y en la Montaña de la Flor, esa memoria todavía suena en tol.`,
+    fuentes: [
+      "Xplor Honduras. Idioma tolupán. https://www.xplorhonduras.com/idioma-tolupan/",
+      "Scribd. Informe de los tolupanes. https://www.scribd.com/doc/243610526/informe-de-los-tolupanes-docx",
+      "Lenguas de Honduras. Pueblo tolupán. https://lenguasdehonduras.hn/pueblo-tolpan/",
     ],
   },
 ];

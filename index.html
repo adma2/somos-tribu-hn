@@ -408,7 +408,8 @@ function cuadro(n, numero, sinFoto) {
   t.append(crear("p", "suave", sinFoto ? "Siguiente nota" : [n.categoria, n.fecha].filter(Boolean).join(", ")), crear("h2", "", n.titulo));
   if (!sinFoto) {
     if (numero <= 2 || NOTICIAS.length <= 4) { c.classList.add("grande"); t.append(crear("p", "suave", n.resumen)); }
-    c.append(foto(n, "noticia-" + numero));
+    // Si la nota todavía no tiene imagen, la caja sale solo con el texto.
+    if (n.imagen) c.append(foto(n, "noticia-" + numero));
   }
   c.append(t);
   c.insertAdjacentHTML("beforeend", FLECHA.replace("<svg", '<svg class="flecha"'));
