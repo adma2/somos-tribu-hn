@@ -130,7 +130,7 @@ img { display: block; width: 100%; object-fit: cover; }
   .sticker.s3 { display: none; }
   .cinta-tejida { top: 45%; padding: 10px 0; }
 }
-.leyendo .hero, .leyendo #mapa, .leyendo .seccion { display: none; }
+.leyendo .hero, .leyendo #mapa, .leyendo .seccion, .leyendo .aporte { display: none; }
 
 /* Secciones: número, título, descripción, rombos y línea divisoria */
 html { overflow-x: clip; }
@@ -274,6 +274,25 @@ td:first-child { font-weight: 500; }
 .progreso { position: fixed; z-index: 11; inset: 0 0 auto; height: calc(3px + env(safe-area-inset-top, 0px)); background: linear-gradient(90deg, var(--achiote), var(--anil)); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 footer { margin-top: 72px; }
 
+/* Envía tu nota: formulario de muestra, solo enseña un aviso al enviar */
+.aporte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 6px; }
+.aporte-lado { display: grid; align-content: space-between; gap: 28px; padding: 40px 36px; border-radius: 22px; background: var(--selva); color: var(--papel); }
+.aporte-lado h3 { font-size: clamp(28px, 3vw, 40px); line-height: 1.08; }
+.aporte-lado p { color: rgba(245, 235, 220, .8); font-size: 17px; line-height: 1.5; }
+.aporte-lado ul { display: grid; gap: 8px; padding-left: 20px; color: rgba(245, 235, 220, .8); font-size: 15px; }
+.aporte form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 36px; border-radius: 22px; background: var(--blanco); }
+.campo { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.campo.ancho { grid-column: 1 / -1; }
+.campo input, .campo select, .campo textarea { width: 100%; padding: 13px 16px; border: 1.5px solid rgba(42, 31, 24, .25); border-radius: 14px; background: var(--papel); color: var(--tinta); font: 400 16px/1.5 var(--fuente); transition: border-color .2s; }
+.campo textarea { min-height: 180px; resize: vertical; }
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--achiote); }
+.aporte-pie { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.aporte button.boton { border: 0; padding: 0; background: none; font: inherit; font-size: 17px; font-weight: 500; cursor: pointer; }
+.aviso { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 16px; background: var(--jade); color: var(--tinta); font-weight: 600; animation: cambiar .6s var(--curva); }
+.aviso svg { flex: none; width: 24px; height: 24px; }
+@media (max-width: 900px) { .aporte { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .aporte form { grid-template-columns: minmax(0, 1fr); padding: 24px; } .aporte-lado { padding: 28px; } }
+
 @keyframes entrar { from { opacity: 0; transform: translateY(36px) scale(.98); } }
 @keyframes subir { from { transform: translateY(110%); } }
 @keyframes aparecer { from { opacity: 0; } }
@@ -310,6 +329,7 @@ footer { margin-top: 72px; }
       <a href="#guia"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#i-pluma"/></svg>Guía del mapa</a>
       <a href="#notas"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#i-maiz"/></svg>Notas del blog</a>
       <a href="#generalidad">Generalidad</a>
+      <a href="#aporta"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#i-vasija"/></svg>Envía tu nota</a>
     </div>
   </div>
   <a class="boton" href="#generalidad"><span>Leer la generalidad</span><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
@@ -360,9 +380,43 @@ footer { margin-top: 72px; }
     <p>Historias, lugares y personas que mantienen viva la memoria de los pueblos originarios.</p>
   </div>
   <main id="principal"></main>
+  <div class="separador seccion"></div>
+  <div class="titulo-seccion seccion" id="aporta">
+    <div class="indice"><b>03</b>Participa</div>
+    <h2>Envía <span class="serif">tu</span> nota <span class="mini" style="--c: var(--maiz);" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-vasija"/></svg></span></h2>
+    <div class="rombos" aria-hidden="true"></div>
+    <p>¿Conoces una historia, un lugar o una persona que deba estar aquí? Cuéntanosla.</p>
+  </div>
+  <section class="aporte" aria-label="Enviar una nota al blog">
+    <div class="aporte-lado">
+      <h3>Tu voz <span class="serif">también</span> cuenta</h3>
+      <p>Las notas que recibimos pasan por el equipo antes de publicarse, para revisar los datos y las fuentes.</p>
+      <ul>
+        <li>Escribe con tus propias palabras.</li>
+        <li>Indica de dónde sacaste la información.</li>
+        <li>Respeta a las comunidades de las que hablas.</li>
+      </ul>
+    </div>
+    <form id="formulario-nota">
+      <label class="campo">Tu nombre<input name="nombre" required autocomplete="name"></label>
+      <label class="campo">Correo electrónico<input name="correo" type="email" required autocomplete="email"></label>
+      <label class="campo">Título de la nota<input name="titulo" required></label>
+      <label class="campo">Pueblo del que trata<select name="pueblo" required>
+        <option value="">Elige uno</option>
+        <option>Lencas</option><option>Maya-Chortí</option><option>Tolupanes</option><option>Pech</option>
+        <option>Tawahkas</option><option>Miskitos</option><option>Garífunas</option><option>Negros de habla inglesa</option><option>Nahuas</option><option>Varios o general</option>
+      </select></label>
+      <label class="campo ancho">Tu nota<textarea name="texto" required placeholder="Escribe aquí la historia que quieres compartir…"></textarea></label>
+      <label class="campo ancho">Fuentes (opcional)<input name="fuentes" placeholder="Libros, sitios web o personas consultadas"></label>
+      <div class="aporte-pie">
+        <span class="suave">Revisamos cada nota antes de publicarla.</span>
+        <button class="boton naranja" type="submit"><span>Enviar nota</span><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
+      </div>
+    </form>
+  </section>
   <footer class="pie">
     <div class="pie-marca"><b><span class="serif">Somos</span> Tribu HN</b><div class="suave" id="pie"></div></div>
-    <nav class="pie-enlaces" aria-label="Secciones"><a href="#guia">Guía del mapa</a><a href="#notas">Notas del blog</a><a href="#generalidad">Generalidad</a></nav>
+    <nav class="pie-enlaces" aria-label="Secciones"><a href="#guia">Guía del mapa</a><a href="#notas">Notas del blog</a><a href="#generalidad">Generalidad</a><a href="#aporta">Envía tu nota</a></nav>
     <a class="boton atras" href="#inicio"><span>Volver arriba</span><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></i></a>
   </footer>
   <p class="suave creditos">Mapa: geoBoundaries, con datos de © colaboradores de OpenStreetMap (licencia ODbL).</p>
@@ -660,6 +714,18 @@ if (BLOG.integrantes && BLOG.integrantes.length) {
   pie.append(crear("p", "etiqueta", "Integrantes"), lista);
 }
 if (BLOG.pie) pie.append(crear("p", "", BLOG.pie));
+// Formulario "Envía tu nota": no guarda ni manda nada, solo muestra el aviso de revisión.
+const formulario = document.getElementById("formulario-nota");
+formulario.addEventListener("submit", e => {
+  e.preventDefault();
+  formulario.querySelector(".aviso")?.remove();
+  const aviso = crear("p", "aviso");
+  aviso.setAttribute("role", "status");
+  aviso.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>';
+  aviso.append("¡Gracias! Tu nota fue enviada para revisión.");
+  formulario.reset();
+  formulario.append(aviso);
+});
 // Menú desplegable.
 const menu = document.getElementById("menu"), desplegable = document.getElementById("desplegable");
 const cerrarMenu = () => { desplegable.classList.remove("abierto"); menu.setAttribute("aria-expanded", "false"); };
